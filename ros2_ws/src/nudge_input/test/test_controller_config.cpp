@@ -2,9 +2,11 @@
 
 #include "nudge_input/controller_config.hpp"
 
-TEST(ControllerConfig, LoadsNullResearchValuesWithoutInventingDefaults) {
+TEST(ControllerConfig, LoadsConfiguredDeadzoneAndPreservesUnresolvedFilter) {
   const auto config = nudge::ControllerConfigLoader::load(NUDGE_CONTROLLER_CONFIG);
-  EXPECT_FALSE(config.deadzone.has_value());
+  ASSERT_TRUE(config.deadzone.has_value());
+  EXPECT_GT(*config.deadzone, 0.0);
+  EXPECT_LT(*config.deadzone, 1.0);
   EXPECT_FALSE(config.filter_alpha.has_value());
 }
 

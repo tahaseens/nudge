@@ -1,17 +1,17 @@
 event:
-  start_threshold: null  # TODO: candidate range in specification: 0.18-0.20.
-  release_threshold: null  # TODO: candidate range: 0.08-0.10.
-  release_ms: null  # TODO: candidate worksheet value: 150 ms.
+  start_threshold: 0.2  # TODO: candidate range in specification: 0.18-0.20.
+  release_threshold: 0.1  # TODO: candidate range: 0.08-0.10.
+  release_ms: 150  # TODO: candidate worksheet value: 150 ms.
 
 classifier:
-  short_ms: null  # TODO: candidate worksheet value: 400 ms.
-  long_ms: null  # TODO: candidate worksheet value: 1000 ms.
-  strong_mag: null  # TODO: candidate worksheet value: 0.75.
-  disagree_deg: null  # TODO: candidate range: 90-120 degrees.
-  repeat_window_ms: null  # TODO: candidate range: 2500-4000 ms.
-  repeated_evidence_count: null  # TODO: define separately from authority repeat limit.
-  branch_radius: null  # TODO: candidate worksheet value: 1.5 m.
-  goal_angle_deg: null  # TODO: candidate range: 30-45 degrees.
+  short_ms: 400  # TODO: candidate worksheet value: 400 ms.
+  long_ms: 1000  # TODO: candidate worksheet value: 1000 ms.
+  strong_mag: 0.75  # TODO: candidate worksheet value: 0.75.
+  disagree_deg: 120  # TODO: candidate range: 90-120 degrees.
+  repeat_window_ms: 3000  # TODO: candidate range: 2500-4000 ms.
+  repeated_evidence_count: 3  # TODO: define separately from authority repeat limit.
+  branch_radius: 1.5  # TODO: candidate worksheet value: 1.5 m.
+  goal_angle_deg: 45  # TODO: candidate range: 30-45 degrees.
 
 # IDs and qualitative rules are preserved from the specification worksheet.
 # Numeric boundaries above must be finalized before implementation.

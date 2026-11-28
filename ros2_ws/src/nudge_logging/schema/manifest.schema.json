@@ -4,28 +4,295 @@
   "type": "object",
   "additionalProperties": true,
   "required": [
-    "run_id", "timestamp", "git_commit", "scenario_id", "control_condition",
-    "operator_context", "robot_assumed_goal", "ground_truth_goal",
-    "intended_correction_type", "objective_weights", "confidence_thresholds",
-    "controller_config", "map_id"
+    "run_id",
+    "timestamp",
+    "git_commit",
+    "scenario_id",
+    "control_condition",
+    "operator_context",
+    "robot_assumed_goal",
+    "ground_truth_goal",
+    "intended_correction_type",
+    "objective_weights",
+    "confidence_thresholds",
+    "controller_config",
+    "map_id"
   ],
   "properties": {
-    "run_id": {"type": ["string", "null"]},
-    "timestamp": {"type": ["string", "null"]},
-    "git_commit": {"type": ["string", "null"]},
-    "scenario_id": {"type": ["string", "null"]},
+    "run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timestamp": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "git_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scenario_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "control_condition": {
-      "enum": ["MANUAL", "AUTO", "FIXED_BLEND", "NUDGE_EXPLICIT", "NUDGE_IMPLICIT", null]
+      "enum": [
+        "MANUAL",
+        "AUTO",
+        "FIXED_BLEND",
+        "NUDGE_EXPLICIT",
+        "NUDGE_IMPLICIT",
+        null
+      ]
     },
-    "operator_context": {"enum": ["ADJACENT", "ONBOARD", "REMOTE", null]},
-    "robot_assumed_goal": {"type": ["object", "string", "null"]},
-    "ground_truth_goal": {"type": ["object", "string", "null"]},
+    "operator_context": {
+      "enum": [
+        "ADJACENT",
+        "ONBOARD",
+        "REMOTE",
+        null
+      ]
+    },
+    "robot_assumed_goal": {
+      "type": [
+        "object",
+        "string",
+        "null"
+      ]
+    },
+    "ground_truth_goal": {
+      "type": [
+        "object",
+        "string",
+        "null"
+      ]
+    },
     "intended_correction_type": {
-      "enum": ["MOTION", "PLAN", "GOAL", "AUTHORITY", "UNKNOWN", null]
+      "enum": [
+        "MOTION",
+        "PLAN",
+        "GOAL",
+        "AUTHORITY",
+        "UNKNOWN",
+        null
+      ]
     },
-    "objective_weights": {"type": ["object", "null"]},
-    "confidence_thresholds": {"type": ["object", "null"]},
-    "controller_config": {"type": ["object", "null"]},
-    "map_id": {"type": ["string", "null"]}
-  }
+    "objective_weights": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "confidence_thresholds": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "controller_config": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "map_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "manifest_schema_version": {
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "environment_profile_id": {
+      "type": "string"
+    },
+    "environment_layout_id": {
+      "type": "string"
+    },
+    "robot_profile_id": {
+      "type": "string"
+    },
+    "task_profile_id": {
+      "type": "string"
+    },
+    "payload_profile_id": {
+      "type": "string"
+    },
+    "simulation_fidelity": {
+      "enum": [
+        "2d",
+        "3d"
+      ]
+    },
+    "simulation_backend": {
+      "type": "string"
+    },
+    "physics_profile_id": {
+      "type": "string"
+    },
+    "physics_profile": {
+      "type": "object",
+      "required": [
+        "id",
+        "properties"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "properties": {
+          "type": "object"
+        }
+      }
+    },
+    "scenario_schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "random_seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "objective_feature_set": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "objective_feature_weights": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "representation_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "information_schema_version": {
+      "const": 1
+    },
+    "run_mode": {
+      "enum": [
+        "debug",
+        "evaluation",
+        "trial"
+      ]
+    },
+    "information_state": {
+      "type": "object",
+      "required": [
+        "world",
+        "robot",
+        "human",
+        "shared",
+        "condition"
+      ],
+      "properties": {
+        "world": {
+          "type": "object",
+          "required": [
+            "geometry",
+            "fields",
+            "records"
+          ]
+        },
+        "robot": {
+          "type": "object",
+          "required": [
+            "owner",
+            "geometry",
+            "fields",
+            "records",
+            "annotations",
+            "revision"
+          ]
+        },
+        "human": {
+          "type": "object",
+          "required": [
+            "owner",
+            "geometry",
+            "fields",
+            "records",
+            "annotations",
+            "revision"
+          ]
+        },
+        "shared": {
+          "type": "object",
+          "required": [
+            "robot_objective_weights",
+            "human_weight_overrides",
+            "modifications",
+            "communications",
+            "assumed_goal_id",
+            "authority_state"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "manifest_schema_version"
+        ],
+        "properties": {
+          "manifest_schema_version": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "environment_profile_id",
+          "environment_layout_id",
+          "robot_profile_id",
+          "task_profile_id",
+          "payload_profile_id",
+          "simulation_fidelity",
+          "simulation_backend",
+          "physics_profile_id",
+          "scenario_schema_version",
+          "random_seed",
+          "objective_feature_set",
+          "objective_feature_weights",
+          "representation_version"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "information_schema_version"
+        ]
+      },
+      "then": {
+        "required": [
+          "run_mode",
+          "information_state",
+          "initial_autonomous_weights",
+          "autonomous_route",
+          "debug_interventions_applied"
+        ]
+      }
+    }
+  ]
 }

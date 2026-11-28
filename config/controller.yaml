@@ -1,7 +1,7 @@
 # Platform-specific Xbox mappings and polarities must be verified on the target
 # ROS 2/SDL driver before these TODOs are resolved.
 input:
-  deadzone: null  # TODO: finalize; specification candidate range is 0.08-0.10.
+  deadzone: 0.1  # TODO: finalize; specification candidate range is 0.08-0.10.
   filter_alpha: null  # TODO: select a filter, or explicitly disable filtering.
   axes:
     left_x: null

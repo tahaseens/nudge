@@ -1,0 +1,714 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nudge shared scenario v1/v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scenario_id",
+    "seed",
+    "environment",
+    "robot",
+    "goals",
+    "task",
+    "payload",
+    "objective",
+    "simulation",
+    "trial"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "scenario_id": {
+      "$ref": "#/$defs/id"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "layout",
+        "bounds",
+        "obstacles",
+        "regions"
+      ],
+      "properties": {
+        "profile": {
+          "$ref": "#/$defs/id"
+        },
+        "layout": {
+          "$ref": "#/$defs/id"
+        },
+        "bounds": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "properties": {
+          "type": "object"
+        },
+        "field_defaults": {
+          "$ref": "#/$defs/fields"
+        },
+        "obstacles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/polygon"
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "polygon",
+              "fields"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "polygon": {
+                "$ref": "#/$defs/polygon"
+              },
+              "semantic_type": {
+                "type": "string"
+              },
+              "fields": {
+                "$ref": "#/$defs/fields"
+              },
+              "properties": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "category",
+              "position",
+              "influence_radius",
+              "properties"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "category": {
+                "$ref": "#/$defs/id"
+              },
+              "position": {
+                "$ref": "#/$defs/point"
+              },
+              "influence_radius": {
+                "type": "number",
+                "minimum": 0
+              },
+              "properties": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "robot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "initial_pose"
+      ],
+      "properties": {
+        "profile": {
+          "$ref": "#/$defs/id"
+        },
+        "initial_pose": {
+          "$ref": "#/$defs/pose"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "wheel_radius_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "wheel_separation_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "footprint_radius_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    },
+    "goals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "pose"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "pose": {
+            "$ref": "#/$defs/pose"
+          }
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "assumed_goal",
+        "ground_truth_goal"
+      ],
+      "properties": {
+        "profile": {
+          "$ref": "#/$defs/id"
+        },
+        "assumed_goal": {
+          "$ref": "#/$defs/id"
+        },
+        "ground_truth_goal": {
+          "$ref": "#/$defs/id"
+        },
+        "properties": {
+          "type": "object"
+        }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile"
+      ],
+      "properties": {
+        "profile": {
+          "$ref": "#/$defs/id"
+        },
+        "properties": {
+          "type": "object"
+        }
+      }
+    },
+    "objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feature_set",
+        "weights",
+        "representation_version"
+      ],
+      "properties": {
+        "feature_set": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "representation_version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fidelity",
+        "backend",
+        "physics_profile"
+      ],
+      "properties": {
+        "fidelity": {
+          "enum": [
+            "2d",
+            "3d"
+          ]
+        },
+        "backend": {
+          "$ref": "#/$defs/id"
+        },
+        "physics_profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "properties"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "properties": {
+              "type": "object"
+            }
+          }
+        },
+        "backend_config": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "grid_resolution": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 2
+            },
+            "integration_step": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 0.5
+            },
+            "goal_tolerance": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 0.2
+            },
+            "heading_tolerance": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 0.2
+            }
+          }
+        }
+      }
+    },
+    "trial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "control_condition",
+        "operator_context",
+        "intended_correction"
+      ],
+      "properties": {
+        "control_condition": {
+          "enum": [
+            "AUTO",
+            "MANUAL",
+            "FIXED_BLEND",
+            "NUDGE_EXPLICIT",
+            "NUDGE_IMPLICIT"
+          ]
+        },
+        "operator_context": {
+          "enum": [
+            "ADJACENT",
+            "ONBOARD",
+            "REMOTE"
+          ]
+        },
+        "intended_correction": {
+          "enum": [
+            "UNKNOWN",
+            "MOTION",
+            "PLAN",
+            "GOAL",
+            "AUTHORITY"
+          ]
+        },
+        "confidence_thresholds": {
+          "type": "object"
+        },
+        "controller_config": {
+          "type": "object"
+        },
+        "properties": {
+          "type": "object"
+        }
+      }
+    },
+    "backend_metadata": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "information": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "world_ground_truth",
+        "robot_knowledge",
+        "human_knowledge",
+        "condition"
+      ],
+      "properties": {
+        "world_ground_truth": {
+          "$ref": "#/$defs/agent_map"
+        },
+        "robot_knowledge": {
+          "$ref": "#/$defs/agent_map"
+        },
+        "human_knowledge": {
+          "$ref": "#/$defs/agent_map"
+        },
+        "shared_planning": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "human_weight_overrides": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "modifications": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/planning_modification"
+              }
+            },
+            "assumed_goal_id": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "debug_contributions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/planning_modification"
+          }
+        },
+        "condition": {
+          "enum": [
+            "both_informed",
+            "robot_only",
+            "human_only",
+            "both_uncertain",
+            "robot_inaccurate",
+            "incorrect_correction"
+          ]
+        },
+        "variants": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "both_informed",
+              "robot_only",
+              "human_only",
+              "both_uncertain",
+              "robot_inaccurate",
+              "incorrect_correction"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/information_condition"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "pose": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "polygon": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "minItems": 3
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "timestamp_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "communicated_to": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "robot",
+              "human"
+            ]
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "agent_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "obstacles",
+        "regions",
+        "objects"
+      ],
+      "properties": {
+        "obstacles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/polygon"
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "polygon",
+              "fields"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "polygon": {
+                "$ref": "#/$defs/polygon"
+              },
+              "semantic_type": {
+                "type": "string"
+              },
+              "fields": {
+                "$ref": "#/$defs/fields"
+              },
+              "properties": {
+                "type": "object"
+              },
+              "feature_provenance": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/provenance"
+                }
+              }
+            }
+          }
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "category",
+              "position",
+              "influence_radius",
+              "properties"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "category": {
+                "$ref": "#/$defs/id"
+              },
+              "position": {
+                "$ref": "#/$defs/point"
+              },
+              "influence_radius": {
+                "type": "number",
+                "minimum": 0
+              },
+              "properties": {
+                "type": "object"
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance"
+              }
+            }
+          }
+        },
+        "field_defaults": {
+          "$ref": "#/$defs/fields"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "feature_provenance": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/provenance"
+          }
+        }
+      }
+    },
+    "planning_modification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "polygon"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "avoid",
+            "prefer",
+            "constraint"
+          ]
+        },
+        "polygon": {
+          "$ref": "#/$defs/polygon"
+        },
+        "magnitude": {
+          "type": "number",
+          "minimum": 0
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "information_condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "world_ground_truth",
+        "robot_knowledge",
+        "human_knowledge"
+      ],
+      "properties": {
+        "world_ground_truth": {
+          "$ref": "#/$defs/agent_map"
+        },
+        "robot_knowledge": {
+          "$ref": "#/$defs/agent_map"
+        },
+        "human_knowledge": {
+          "$ref": "#/$defs/agent_map"
+        },
+        "shared_planning": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "human_weight_overrides": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "modifications": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/planning_modification"
+              }
+            },
+            "assumed_goal_id": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "debug_contributions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/planning_modification"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 2
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "required": [
+          "information"
+        ]
+      }
+    }
+  ]
+}

@@ -308,6 +308,59 @@ knowledge asymmetry, richer legibility, Isaac Sim, physical deployment,
 operator-context studies, human-subject evaluation, and flight-recorder or
 explanation integration.
 
+\section{Dual-fidelity navigation extension}
+The additive lightweight 2D implementation supports concept iteration while
+Gazebo Harmonic remains the ROS~2/Nav2 systems-validation backend. The shared
+Python \texttt{nudge\_core} library contains versioned scenario validation,
+environment/robot/task/payload/physics profiles, independent spatial fields,
+hand-defined objective features, and compatible logging. The
+\texttt{nudge\_2d} adapter owns grid A*, planar differential-drive kinematics,
+its waypoint controller, and a debug viewer/headless stepping interface.
+Existing ROS messages and portable C++ FSMs remain authoritative and are not
+reimplemented in Python. HRI behavior and confidence estimation are not part
+of this AUTO-only slice.
+
+Scenario schema version 1 separates physical collision geometry from supplied
+robot environmental knowledge, task/goal assumptions from embodiment, and
+objective weights from simulator configuration. It implements the
+\texttt{nudge\_ugv}, USAR Site and Silt Crossing navigation examples, and no payload.
+Unknown or incompatible profiles and unsupported physics properties fail
+validation. The initial 2D planner integrates nonnegative feature densities
+along grid edges. Its knowledge term is segment length times
+\(1-C_E(x,y)\); unknown space is not occupancy and does not transfer authority.
+Distance, risk, traversability, context, static Nudge cost, and semantic hazard
+features are separately inspectable. Definitions are engineering choices for
+this baseline; example weights do not finalize Nudge's research objective.
+
+Manifest version 2 adds profile IDs, fidelity/backend/physics, scenario version,
+seed, active objective features/weights, and representation version without
+removing previous fields or changing the telemetry column order. Missing
+autonomy/correction confidence estimates remain unavailable. No correction
+labels are passed to the planner. ROS cost-layer integration, scenario-to-world
+instantiation, and cross-fidelity equivalence remain future validation work.
+Isaac Sim/Lab and Newton/Steel remain future integration paths, with no runtime
+dependencies added. See \texttt{docs/architecture/multi-domain-simulation.md}
+for schema semantics, assumptions, limitations, and sourced literature context.
+
+\section{Information-separation extension}
+The 2D information-separation extension now supplies independent
+\texttt{WorldGroundTruth}, \texttt{RobotKnowledge}, \texttt{HumanKnowledge},
+and \texttt{SharedPlanningState} representations. Scenario version 2 defines
+these maps and their provenance separately; version 1 remains loadable through
+independent copies of its known-map assumptions. The planner accepts only a
+robot-estimate view and explicitly shared planning modifications. Truth is
+reserved for simulation and evaluation, and private human data and experimental
+labels are not planner inputs. A debug contribution interface separates
+environmental reports/communication from weight preferences, temporary costs,
+motion, and goal corrections. Reports are not assumed correct. Trial mode
+disables debug input and truth/comparative views. Manifest v2 and event v2
+extensions preserve evaluator snapshots and before/after objective costs without
+changing the telemetry header. Formal HRI conditions, confidence estimation,
+and the C++ authority-FSM binding remain future work; debug authority requests
+do not apply transitions. See
+\texttt{docs/architecture/information-separation.md} for the implementation
+contract and limitations.
+
 \section{Open design decisions}
 TODO items include all heuristic and confidence thresholds, controller device
 IDs/polarities, magnitude normalization, objective definitions and weights,

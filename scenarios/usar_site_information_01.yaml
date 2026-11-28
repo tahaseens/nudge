@@ -1,0 +1,366 @@
+schema_version: 2
+scenario_id: usar_site_information_01
+seed: 42
+environment:
+  profile: usar_site
+  layout: corridor_choice
+  bounds:
+  - 0
+  - 0
+  - 12
+  - 8
+  properties:
+    knowledge_enabled: true
+  field_defaults:
+    environmental_confidence: 0.95
+  obstacles:
+  - - - 4
+      - 2
+    - - 8
+      - 2
+    - - 8
+      - 5
+    - - 4
+      - 5
+  regions:
+  - id: route_a_known
+    semantic_type: damaged_corridor
+    polygon:
+    - - 3
+      - 0
+    - - 9
+      - 0
+    - - 9
+      - 2
+    - - 3
+      - 2
+    fields:
+      environmental_confidence: 0.95
+      risk: 0.5
+      traversability: 0.9
+    properties:
+      description: Shorter known route with surveyed rubble risk
+  - id: route_b_uncertain
+    semantic_type: unobserved_corridor
+    polygon:
+    - - 3
+      - 5
+    - - 9
+      - 5
+    - - 9
+      - 8
+    - - 3
+      - 8
+    fields:
+      environmental_confidence: 0.15
+      risk: 0.0
+      traversability: 0.95
+    properties:
+      physically_clear: true
+  objects:
+  - id: rubble_marker
+    category: rubble
+    position:
+    - 6
+    - 1
+    influence_radius: 0.5
+    properties:
+      surveyed: true
+robot:
+  profile: nudge_ugv
+  initial_pose:
+  - 1
+  - 3
+  - 0
+goals:
+- id: goal_a
+  pose:
+  - 11
+  - 3
+  - 0
+- id: goal_b
+  pose:
+  - 11
+  - 7
+  - 0
+task:
+  profile: reconnaissance
+  assumed_goal: goal_a
+  ground_truth_goal: goal_a
+payload:
+  profile: none
+objective:
+  feature_set:
+  - distance
+  - risk
+  - traversability
+  - knowledge
+  weights:
+    distance: 1.0
+    risk: 6.0
+    traversability: 0.0
+    knowledge: 8.0
+  representation_version: 1
+simulation:
+  fidelity: 2d
+  backend: lightweight
+  physics_profile:
+    id: kinematic_default
+    properties: {}
+  backend_config:
+    grid_resolution: 0.25
+    integration_step: 0.1
+trial:
+  control_condition: AUTO
+  operator_context: REMOTE
+  intended_correction: PLAN
+metadata:
+  purpose: Scenario-defined information ownership conditions; labels are evaluator
+    metadata, not planner inputs.
+information:
+  condition: both_informed
+  world_ground_truth: &id002
+    obstacles:
+    - - - 4
+        - 2
+      - - 8
+        - 2
+      - - 8
+        - 5
+      - - 4
+        - 5
+    regions:
+    - id: route_a_known
+      semantic_type: damaged_corridor
+      polygon:
+      - - 3
+        - 0
+      - - 9
+        - 0
+      - - 9
+        - 2
+      - - 3
+        - 2
+      fields:
+        risk: 0.5
+        traversability: 0.9
+      properties:
+        description: Shorter known route with surveyed rubble risk
+    - id: route_b_uncertain
+      semantic_type: unobserved_corridor
+      polygon:
+      - - 3
+        - 5
+      - - 9
+        - 5
+      - - 9
+        - 8
+      - - 3
+        - 8
+      fields:
+        risk: 0.0
+        traversability: 0.95
+      properties:
+        physically_clear: true
+    objects:
+    - id: rubble_marker
+      category: rubble
+      position:
+      - 6
+      - 1
+      influence_radius: 0.5
+      properties:
+        surveyed: true
+    field_defaults:
+      environmental_confidence: 1.0
+    provenance:
+      source: simulator_world
+      confidence: 1.0
+      timestamp_s: 0.0
+      reason: scenario physical truth
+  robot_knowledge: &id001
+    obstacles:
+    - - - 4
+        - 2
+      - - 8
+        - 2
+      - - 8
+        - 5
+      - - 4
+        - 5
+    regions:
+    - id: route_a_known
+      semantic_type: damaged_corridor
+      polygon:
+      - - 3
+        - 0
+      - - 9
+        - 0
+      - - 9
+        - 2
+      - - 3
+        - 2
+      fields:
+        risk: 0.5
+        traversability: 0.9
+        environmental_confidence: 0.95
+      properties:
+        description: Shorter known route with surveyed rubble risk
+    - id: route_b_uncertain
+      semantic_type: unobserved_corridor
+      polygon:
+      - - 3
+        - 5
+      - - 9
+        - 5
+      - - 9
+        - 8
+      - - 3
+        - 8
+      fields:
+        risk: 0.0
+        traversability: 0.95
+        environmental_confidence: 0.95
+      properties:
+        physically_clear: true
+    objects:
+    - id: rubble_marker
+      category: rubble
+      position:
+      - 6
+      - 1
+      influence_radius: 0.5
+      properties:
+        surveyed: true
+    field_defaults:
+      environmental_confidence: 0.95
+    provenance:
+      source: scenario_estimate
+      confidence: 0.9
+      timestamp_s: 0.0
+      reason: supplied survey estimates
+  human_knowledge: *id001
+  variants:
+    both_informed:
+      world_ground_truth: *id002
+      robot_knowledge: *id001
+      human_knowledge: *id001
+    robot_only:
+      world_ground_truth: *id002
+      robot_knowledge: *id001
+      human_knowledge: &id003
+        obstacles:
+        - - - 4
+            - 2
+          - - 8
+            - 2
+          - - 8
+            - 5
+          - - 4
+            - 5
+        regions: []
+        objects: []
+        field_defaults:
+          environmental_confidence: 0.1
+          risk: 0.0
+          traversability: 1.0
+        provenance:
+          source: scenario_unknown_terrain
+          confidence: 0.1
+          timestamp_s: 0.0
+          reason: structural map supplied; terrain observations unavailable
+    human_only:
+      world_ground_truth: *id002
+      robot_knowledge: *id003
+      human_knowledge: *id001
+    both_uncertain:
+      world_ground_truth: *id002
+      robot_knowledge: *id003
+      human_knowledge: *id003
+    robot_inaccurate:
+      world_ground_truth: *id002
+      robot_knowledge:
+        obstacles:
+        - - - 4
+            - 2
+          - - 8
+            - 2
+          - - 8
+            - 5
+          - - 4
+            - 5
+        regions:
+        - id: route_a_known
+          semantic_type: damaged_corridor
+          polygon:
+          - - 3
+            - 0
+          - - 9
+            - 0
+          - - 9
+            - 2
+          - - 3
+            - 2
+          fields:
+            risk: 0.0
+            traversability: 1.0
+            environmental_confidence: 0.95
+          properties:
+            description: Shorter known route with surveyed rubble risk
+        - id: route_b_uncertain
+          semantic_type: unobserved_corridor
+          polygon:
+          - - 3
+            - 5
+          - - 9
+            - 5
+          - - 9
+            - 8
+          - - 3
+            - 8
+          fields:
+            risk: 0.9
+            traversability: 0.2
+            environmental_confidence: 0.95
+          properties:
+            physically_clear: true
+        objects:
+        - id: rubble_marker
+          category: rubble
+          position:
+          - 6
+          - 1
+          influence_radius: 0.5
+          properties:
+            surveyed: true
+        field_defaults:
+          environmental_confidence: 0.95
+        provenance:
+          source: scenario_robot_estimate
+          confidence: 0.8
+          timestamp_s: 0.0
+          reason: robot supplied terrain estimate
+      human_knowledge: *id001
+    incorrect_correction:
+      world_ground_truth: *id002
+      robot_knowledge: *id001
+      human_knowledge: *id001
+      debug_contributions:
+      - id: operator-route-rejection
+        kind: avoid
+        polygon:
+        - - 3
+          - 5
+        - - 9
+          - 5
+        - - 9
+          - 8
+        - - 3
+          - 8
+        magnitude: 10.0
+        duration_s: 60.0
+        provenance:
+          source: scenario_operator
+          confidence: 0.5
+          timestamp_s: 0.0
+          reason: operator requests rejection of the upper corridor

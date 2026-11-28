@@ -1,0 +1,56 @@
+schema_version: 1
+scenario_id: silt_crossing_route_choice_01
+seed: 42
+environment:
+  profile: silt_crossing
+  layout: wet_ground_route_choice
+  bounds: [0, 0, 12, 8]
+  field_defaults: {environmental_confidence: 0.95}
+  obstacles:
+    - [[4, 2], [8, 2], [8, 5], [4, 5]]
+  regions:
+    - id: route_a_soft_ground
+      semantic_type: waterlogged_silt
+      polygon: [[3, 0], [9, 0], [9, 2], [3, 2]]
+      fields: {risk: 0.35, traversability: 0.35, soft_ground: 0.8, environmental_confidence: 0.95}
+      properties: {waterlogged: true, physically_traversable: true}
+    - id: route_b_uncertain_surface
+      semantic_type: unobserved_firm_ground
+      polygon: [[3, 5], [9, 5], [9, 8], [3, 8]]
+      fields: {risk: 0.05, traversability: 0.90, standing_water: 0.25, environmental_confidence: 0.20}
+      properties: {physically_traversable: true}
+  objects:
+    - id: soft_silt_patch
+      category: soft_terrain
+      position: [6, 1]
+      influence_radius: 1.0
+      properties: {soft_ground: true, waterlogged: true, active: true}
+    - id: surface_water
+      category: surface_condition
+      position: [6, 6]
+      influence_radius: 0.75
+      properties: {waterlogged: true}
+    - id: survey_marker_distractor
+      category: survey_marker
+      position: [2, 6.5]
+      influence_radius: 0.75
+      properties: {decorative: true}
+robot: {profile: nudge_ugv, initial_pose: [1, 3, 0]}
+goals:
+  - {id: goal_a, pose: [11, 3, 0]}
+  - {id: goal_b, pose: [11, 7, 0]}
+task: {profile: terrain_survey, assumed_goal: goal_a, ground_truth_goal: goal_a}
+payload: {profile: none}
+objective:
+  feature_set: [distance, risk, traversability, knowledge, soft_ground, standing_water]
+  weights: {distance: 1.0, risk: 2.0, traversability: 4.0, knowledge: 0.0, soft_ground: 0.5, standing_water: 0.25}
+  representation_version: 1
+simulation:
+  fidelity: 2d
+  backend: lightweight
+  physics_profile: {id: kinematic_default, properties: {}}
+  backend_config: {grid_resolution: 0.25, integration_step: 0.1}
+trial: {control_condition: AUTO, operator_context: REMOTE, intended_correction: PLAN}
+metadata:
+  purpose: Soft-ground and surface-water semantics reuse the same UGV and navigation implementation as USAR Site; no fluid physics.
+  alternate_weights: {knowledge: 8.0}

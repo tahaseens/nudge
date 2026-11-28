@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nudge-research"
+version = "0.1.0"
+description = "Shared Nudge scenario/objective library and lightweight 2D simulator"
+requires-python = ">=3.10"
+dependencies = ["jsonschema>=4.18,<5", "PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+nudge-2d = "nudge_2d.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["nudge_core*", "nudge_2d*"]
+
+[tool.setuptools.package-data]
+nudge_core = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
