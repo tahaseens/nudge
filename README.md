@@ -324,6 +324,49 @@ cost overlay have independent controls. Multiple selected scalar layers blend;
 use one at a time for quantitative interpretation. **Feature provenance** shows
 source, confidence, simulation timestamp, communication recipients, and reason.
 
+#### USAR Site in `human_only`
+
+These views show the same paused run with `environmental_confidence` selected,
+before any reports or preferences have been applied.
+
+**Robot.** Orange shows the robot's low terrain confidence (`0.10`). The
+structural obstacle is visible and the initial route takes the lower corridor.
+
+![Robot knowledge view with low terrain confidence and the initial route through the lower corridor](docs/images/nudge-2d-human-only-robot.jpg)
+
+**Human.** Green shows the human's supplied survey estimates (`0.95`). The
+rubble marker and corridor labels come from the human map.
+
+![Human knowledge view with high terrain confidence, corridor labels, and a rubble marker](docs/images/nudge-2d-human-only-human.jpg)
+
+**Difference.** Red shows the absolute confidence gap (`0.85`). The purple
+outline shows the human's obstacle estimate, which overlaps the robot's here.
+
+![Difference view with a red confidence gap and overlapping obstacle estimates](docs/images/nudge-2d-human-only-difference.jpg)
+
+Keep the simulator paused and leave the weights at their defaults to try both
+updates from the same starting pose.
+
+1. In **Environmental reports**, set **Owner** to `human`, **Report kind** to
+   `hazard`, and **Region** to `3, 0, 9, 2` for the lower corridor. Enter
+   `{"risk": 0.8}` in **Environmental fields (JSON)** and `0.5` for report
+   confidence. Keep **Communicate to the other agent** checked, then click
+   **Add explicit report**. Select `robot` and the `risk` scalar layer to see
+   the new estimate and the route through the upper corridor.
+
+   ![After sharing the hazard report, the red risk region lies below the obstacle and the blue route goes above it](docs/images/nudge-2d-human-only-hazard-shared.jpg)
+
+2. Open **Preferences**, change **Region** to `3, 5, 9, 8` for the upper
+   corridor, and select `avoid`. Set **Cost density** to `10`, leave
+   **Duration seconds** blank to keep the preference for this run, and click
+   **Apply region preference / constraint**. The solid blue selected path
+   returns to the lower corridor, the dashed blue autonomous path stays in the
+   upper corridor, and the robot's risk estimate stays at `0.8` in the lower
+   corridor. Enable **Corrective cost overlay** to see where the preference
+   adds cost.
+
+   ![After applying the avoid preference, the dashed blue autonomous path runs through the purple upper region and the solid blue selected path runs through the red lower region](docs/images/nudge-2d-human-only-avoid-preference.jpg)
+
 The debug panel has separate environmental-report, planning-preference, and
 motion/goal controls. A private annotation remains in its owner's map until
 explicitly communicated. Reported obstacles, hazards, traversability concerns,
